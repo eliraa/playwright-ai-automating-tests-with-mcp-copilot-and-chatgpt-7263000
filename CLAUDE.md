@@ -23,3 +23,76 @@ When the user asks whether it is safe to push (or similar, e.g. "is it safe to p
 3. Look for: API keys, tokens, passwords, bearer/auth headers, private keys, connection strings (`ghp_`, `github_pat_`, `sk-`, `AKIA`, `xox`, `eyJ`, `password=`, `token=`); `.env` files or values copied from environment variables or Codespaces secrets; personal data (real emails, phone numbers, home addresses, full real names beyond a public GitHub handle, local absolute paths containing a username); URLs with tokens or session IDs (Codespaces forwarded-port URLs are fine to mention but are not secrets); credentials for real services. The course's demo test users (e.g. in `users.json`) are expected and fine.
 4. Report a table: file | line | what was found | risk (High/Medium/Low) | suggested fix. NEVER print a full secret or personal value: show only the first 3 characters, then `***`. If nothing is found, say "No sensitive data found" and list the files checked.
 5. Always end with a clear verdict: **SAFE TO PUSH** or **DO NOT PUSH**, with the reasons.
+
+
+# Course Git workflow: section/clip branches
+
+Permanent rules for the "Playwright with AI Agents" course. Apply them throughout the course.
+
+## Branch naming
+
+- When the user gives a section number and a clip number, create the corresponding branch from the current lesson branch and switch to it.
+- Naming convention: `SS_CC` (two-digit section, two-digit clip). "Section 1, Clip 1" → `01_01`; "Section 2, Clip 3" → `02_03`.
+
+## Starting a lesson (user gives section and clip)
+
+1. **Check state first.** Run `git status` and `git branch --show-current` before switching. Make sure previous lesson changes are safely preserved.
+2. **Save the chat session first.** Apply the "Before any branch change" rules in "Saving chat sessions" below. Do this before creating or switching to any branch.
+3. **Uncommitted changes:** ask the user before committing them (this includes the session document). Do not commit on their behalf without asking, and do not switch while the session document would be left uncommitted on the wrong branch (see below).
+4. **Branch exists:** switch to it (`git switch SS_CC`). Do not create a duplicate.
+5. **Branch does not exist:** create it from the current lesson branch (`git switch -c SS_CC`) so previous progress is retained.
+6. **Confirm** the active branch and wait for the user's next instructions.
+
+## Completing a lesson (only when the user confirms it is complete)
+
+1. **Review the changes:** `git status` and `git diff` (staged, unstaged, and untracked files).
+2. **Check for sensitive data** (read-only; see the pre-push check above). If anything is found, stop, report it (never print full values), and do not commit or push until the user decides.
+3. **Commit** on the current lesson branch with a clear message.
+4. **Push** the lesson branch (`git push -u origin SS_CC`). Never force.
+5. **Report:** the active branch, commit hash, push status, and working tree status.
+
+## Safety rules
+
+- Preserve all previous lesson branches.
+- Never merge into `main`.
+- Never force-push (no `--force` or `--force-with-lease`).
+- Never delete existing branches, local or remote.
+- Never overwrite or discard existing changes (no `reset --hard`, `checkout --`, `clean -f`, forced switches, or stash drops without explicit approval).
+- Outside the "Completing a lesson" step, do not push unless the user explicitly requests it.
+
+
+# Saving chat sessions
+
+Chat sessions are saved in two cases: (1) when the user says **"Save this chat session"**, and (2) before creating or switching to another Git branch (see "Before any branch change").
+
+## How to save
+
+1. Write a Markdown file in `docs/claude-chats/` named `YYYY-MM-DD_SS_CC_NN.md`: `YYYY-MM-DD` is the actual local date (run `date`), `SS` the course section, `CC` the clip, and `NN` a two-digit sequential session number for that date and lesson (start at `01`; check existing files). Take section/clip from the current lesson branch name (`SS_CC`); ask the user if it is unclear.
+2. **One document per session.** If this chat session already has a document, update that same file (add the new work, refresh the branch, commit hash and date/time metadata) instead of creating a new one. Never overwrite or alter a document of a different session, and never create duplicates. Do not touch `docs/copilot-chats/`.
+3. Verify against `git status`, `git diff`, `git log` and the actual files before writing. Clearly label **Verified** results versus **Assumptions** and **Proposed** changes. Never invent details.
+4. Never include secrets or sensitive data (tokens, passwords, personal data, local paths containing a username, email addresses).
+5. Each document must include:
+   - Actual local date and time
+   - Course section and clip
+   - Current Git branch and commit hash
+   - Session objectives
+   - Detailed chronological summary of the work
+   - Files created, modified, moved, renamed, or deleted
+   - Technical implementation details and reasoning
+   - Relevant before-and-after code snippets
+   - Commands executed and their purpose
+   - Problems encountered, root causes, and solutions
+   - Test execution and validation results
+   - Important technical concepts and learning points
+   - Remaining issues and next steps
+6. Do not store session history in `CLAUDE.md` or `AGENTS.md`.
+7. Saving a session never commits, pushes, or switches branches by itself. No extra confirmation is needed just to save or update the document.
+
+## Before any branch change
+
+Before creating or switching to another branch:
+
+1. Check whether this chat session has a document in `docs/claude-chats/`, and whether any work was done since it was last saved (compare against the document's recorded commit hash, `git status`, and the conversation).
+2. If the document is missing or outdated, tell the user, then automatically save or update it (rules above) without asking for confirmation.
+3. Save it on the **outgoing** branch, before switching. Because uncommitted files travel with a switch, ask the user (per the uncommitted-changes rule) whether to commit the session document on the outgoing branch first; do not switch until the user decides, so the document is never lost or left on the destination branch by accident.
+4. Follow all Git safety rules below: no changes or session documentation may be lost during the transition.
