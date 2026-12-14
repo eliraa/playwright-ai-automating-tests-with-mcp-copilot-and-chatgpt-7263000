@@ -32,7 +32,7 @@ Fix F1–F5 first. They change pass/fail outcomes. The rest is hygiene.
 
 ## Coverage matrix
 
-Files are in `tests/`. "Claimed" means the test's tag names that AC.
+Files are in `futureTests/` (formerly `tests/`). "Claimed" means the test's tag names that AC.
 
 ### 01 Favicon
 | AC | Test | Status |

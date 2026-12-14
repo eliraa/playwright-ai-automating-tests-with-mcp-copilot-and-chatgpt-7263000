@@ -3,7 +3,7 @@
 ## BUG-001: Search for "login" does not match "Issue with log-in"
 
 **Feature:** 11 – Search board (`specs/features/11-search-board.md`)
-**Failing test:** `tests-vibed/11-search-normalization.spec.ts` – "search normalizes case, whitespace, and punctuation @11-search-board AC3"
+**Failing test:** `futureTests/11-search-normalization.spec.ts` – "search normalizes case, whitespace, and punctuation @11-search-board AC3"
 **Status:** Open (app bug; test is correct and left unchanged)
 
 ### Steps to reproduce

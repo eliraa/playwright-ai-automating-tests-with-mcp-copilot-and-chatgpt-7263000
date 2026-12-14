@@ -2,17 +2,17 @@
 
 ## Application Overview
 
-Comprehensive browser test plan for BuggyBoard, a bug-tracking board with username/password login, an open/closed bug list, title search, sortable ID/severity/title/owner columns, and create/edit/delete workflows. Start every scenario in a fresh isolated browser/app state and use tests-vibed/seed.spec.ts to authenticate with the first account in users.json unless a scenario explicitly logs out or begins at /login. Do not rely on fixed seeded bug IDs or row counts. Tests that create data should use unique titles and clean up created records when the test framework does not provide isolated reset fixtures. Validate observable UI behavior, not implementation details.
+Comprehensive browser test plan for BuggyBoard, a bug-tracking board with username/password login, an open/closed bug list, title search, sortable ID/severity/title/owner columns, and create/edit/delete workflows. Start every scenario in a fresh isolated browser/app state and use tests/seed.spec.ts to authenticate with the first account in users.json unless a scenario explicitly logs out or begins at /login. Do not rely on fixed seeded bug IDs or row counts. Tests that create data should use unique titles and clean up created records when the test framework does not provide isolated reset fixtures. Validate observable UI behavior, not implementation details.
 
 ## Test Scenarios
 
 ### 1. Authentication and session handling
 
-**Seed:** `tests-vibed/seed.spec.ts`
+**Seed:** `tests/seed.spec.ts`
 
 #### 1.1. A valid first users.json account can log in
 
-**File:** `tests-vibed/authentication/valid-login.spec.ts`
+**File:** `tests/authentication/valid-login.spec.ts`
 
 **Steps:**
   1. Starting state: use a fresh browser context and open /login; do not assume any existing session.
@@ -23,7 +23,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 1.2. Invalid credentials are rejected with an actionable message
 
-**File:** `tests-vibed/authentication/invalid-login.spec.ts`
+**File:** `tests/authentication/invalid-login.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed to authenticate, then click Logout to return to /login.
@@ -35,7 +35,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 1.3. Blank login fields are validated
 
-**File:** `tests-vibed/authentication/empty-login.spec.ts`
+**File:** `tests/authentication/empty-login.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed, then click Logout to open /login.
@@ -46,7 +46,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 1.4. Logout ends the session and protects the board route
 
-**File:** `tests-vibed/authentication/logout.spec.ts`
+**File:** `tests/authentication/logout.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed and confirm the authenticated board is open.
@@ -58,11 +58,11 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 ### 2. Bug board browsing and discovery
 
-**Seed:** `tests-vibed/seed.spec.ts`
+**Seed:** `tests/seed.spec.ts`
 
 #### 2.1. The board shows bug fields and defaults to open bugs
 
-**File:** `tests-vibed/board/list-and-default-state.spec.ts`
+**File:** `tests/board/list-and-default-state.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed and open the board with a fresh test data state.
@@ -76,7 +76,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 2.2. Search filters bugs by title and Clear search restores the list
 
-**File:** `tests-vibed/board/search-and-clear.spec.ts`
+**File:** `tests/board/search-and-clear.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed. Create a uniquely titled bug with a valid description and severity, and save it.
@@ -88,7 +88,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 2.3. A search with no matching title shows an empty-results message
 
-**File:** `tests-vibed/board/search-no-results.spec.ts`
+**File:** `tests/board/search-no-results.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed and open the board.
@@ -100,7 +100,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 2.4. Open and Closed filters reflect bug state changes
 
-**File:** `tests-vibed/board/state-filters.spec.ts`
+**File:** `tests/board/state-filters.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed. Create a uniquely titled bug and save it with a valid description; leave its state Open.
@@ -114,7 +114,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 2.5. Sortable column headers toggle sort direction
 
-**File:** `tests-vibed/board/sorting.spec.ts`
+**File:** `tests/board/sorting.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed and open the board with at least two visible bugs.
@@ -128,11 +128,11 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 ### 3. Bug lifecycle and validation
 
-**Seed:** `tests-vibed/seed.spec.ts`
+**Seed:** `tests/seed.spec.ts`
 
 #### 3.1. A bug can be created with title, severity, owner, and description
 
-**File:** `tests-vibed/bugs/create-valid.spec.ts`
+**File:** `tests/bugs/create-valid.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed and open the board.
@@ -144,7 +144,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 3.2. Creating a bug requires both title and description
 
-**File:** `tests-vibed/bugs/create-required-fields.spec.ts`
+**File:** `tests/bugs/create-required-fields.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed and open the Create bug dialog using New Bug.
@@ -159,7 +159,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 3.3. An existing bug can be edited and changes persist
 
-**File:** `tests-vibed/bugs/edit-bug.spec.ts`
+**File:** `tests/bugs/edit-bug.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed. Create a uniquely titled bug with a valid description, then open its row.
@@ -172,7 +172,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 #### 3.4. A bug can be deleted from its edit dialog
 
-**File:** `tests-vibed/bugs/delete-bug.spec.ts`
+**File:** `tests/bugs/delete-bug.spec.ts`
 
 **Steps:**
   1. Starting state: run the seed. Create a uniquely titled bug with a valid description and save it.

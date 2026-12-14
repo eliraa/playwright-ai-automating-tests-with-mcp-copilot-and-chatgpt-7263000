@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { login } from "../tests/test-helpers";
+import { login } from "./test-helpers";
 
 test.beforeEach(async ({ page }) => {
   await login(page);
