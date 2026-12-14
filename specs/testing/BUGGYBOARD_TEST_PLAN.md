@@ -130,34 +130,9 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
 
 **Seed:** `tests/seed.spec.ts`
 
-#### 3.1. A bug can be created with title, severity, owner, and description
+Bug creation (open and inspect the modal, defaults, save, required-field validation, edge cases, cancel/close) is covered in detail by the active feature plan `specs/testing/create-bug.md`; it is not repeated here.
 
-**File:** `tests/bugs/create-valid.spec.ts`
-
-**Steps:**
-  1. Starting state: run the seed and open the board.
-    - expect: New Bug is available.
-  2. Click New Bug, enter a unique Title and a non-empty Description, select a Severity option (HIGH, MID, or LOW), retain or enter an Owner, then click Save.
-    - expect: The Create bug dialog closes after a successful save.
-    - expect: The new bug appears in the open list with its chosen severity, title, and owner.
-    - expect: Opening the new row shows the saved description and values.
-
-#### 3.2. Creating a bug requires both title and description
-
-**File:** `tests/bugs/create-required-fields.spec.ts`
-
-**Steps:**
-  1. Starting state: run the seed and open the Create bug dialog using New Bug.
-    - expect: The dialog includes Title, Severity, Owner, Description, Cancel, and Save controls.
-  2. Leave Title and Description blank and click Save.
-    - expect: The dialog remains open and displays “Title is required.” and “Description is required.”
-    - expect: No new bug is added to the list.
-  3. Enter a title but leave Description blank and click Save again.
-    - expect: The missing-description validation remains visible and the invalid record is not saved.
-  4. Cancel the dialog.
-    - expect: The dialog closes without creating a bug or changing the board list.
-
-#### 3.3. An existing bug can be edited and changes persist
+#### 3.1. An existing bug can be edited and changes persist
 
 **File:** `tests/bugs/edit-bug.spec.ts`
 
@@ -170,7 +145,7 @@ Comprehensive browser test plan for BuggyBoard, a bug-tracking board with userna
     - expect: The board row reflects the changed title, severity, and owner.
     - expect: Reopening the bug shows all edited values, including the description.
 
-#### 3.4. A bug can be deleted from its edit dialog
+#### 3.2. A bug can be deleted from its edit dialog
 
 **File:** `tests/bugs/delete-bug.spec.ts`
 

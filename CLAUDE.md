@@ -96,3 +96,66 @@ Before creating or switching to another branch:
 2. If the document is missing or outdated, tell the user, then automatically save or update it (rules above) without asking for confirmation.
 3. Save it on the **outgoing** branch, before switching. Because uncommitted files travel with a switch, ask the user (per the uncommitted-changes rule) whether to commit the session document on the outgoing branch first; do not switch until the user decides, so the document is never lost or left on the destination branch by accident.
 4. Follow all Git safety rules below: no changes or session documentation may be lost during the transition.
+
+
+# Playwright MCP test execution reports
+
+After every test execution with Playwright MCP, report it as a structured QA Test Execution Report. Apply this automatically to all test executions. This replaces any earlier reporting format; do not use a generic "execution summary".
+
+## Required content
+
+- **Test Case ID** and **Test Case Name**. Use the IDs in the test plan. If the plan has none, use a feature-based convention such as `CB-001` for Create Bug (number in plan order), and state that the ID is assigned.
+- **Environment and browser** (app URL, browser/engine, how it was launched).
+- **Preconditions**.
+- **Individually numbered steps** (Step 1, Step 2, ...). Keep the original step numbering and expected results from the test plan; never merge separate steps.
+- For every step: **Action**, **Expected Result**, **Actual Result**, **Status** (✅ PASS, ❌ FAIL, ⚠️ BLOCKED, or NOT EXECUTED). Use individual checkmarks (✅ / ❌) for each validation within a step.
+- At the end: **Total steps**, **Passed**, **Failed**, **Blocked / not executed**, **Overall result**, **Additional findings** (only if applicable), and **Cleanup status**.
+
+## Style
+
+Use clear Markdown headings, horizontal separators (`---`) between sections and steps, bold labels, and inline code for UI elements, field names, values, URLs, and API endpoints. Be evidence-based and concise: no introductory or closing paragraphs.
+
+## Template
+
+```markdown
+# QA Test Execution Report
+
+**Test Case ID:** `CB-001`
+**Test Case Name:** ...
+**Environment:** ...
+**Browser:** ...
+
+**Preconditions:**
+- ...
+
+---
+
+## Step 1: <short title>
+
+**Action:** ...
+**Expected Result:** ...
+**Actual Result:**
+- ✅ validation 1
+- ✅ validation 2
+
+**Status:** ✅ PASS
+
+---
+
+## Test Summary
+
+**Total steps:** N  |  **Passed:** N  |  **Failed:** N  |  **Blocked / not executed:** N
+**Overall result:** ✅ PASSED / ❌ FAILED / ⚠️ PARTIALLY VERIFIED
+
+**Additional findings:** (only if applicable)
+**Cleanup status:** ...
+```
+
+
+# Test plan and test file organization
+
+- Keep all test plans under `specs/testing/`. There is one comprehensive application plan (`BUGGYBOARD_TEST_PLAN.md`) and one active feature plan per feature (for Create Bug: `specs/testing/create-bug.md`).
+- Keep automated test scripts under `tests/` (active) or `futureTests/` (not run by default). Do not keep plans or other documents there.
+- Update the existing test plans instead of creating duplicate, backup, or alternate copies. Git history is the backup.
+- Present test plan review findings (retain / consolidate / remove) directly in the chat for the user's approval. Do not create separate review Markdown files, and do not delete or merge plan files before the user approves.
+- Document approved test plan changes in the existing Claude chat session document in `docs/claude-chats/`.
