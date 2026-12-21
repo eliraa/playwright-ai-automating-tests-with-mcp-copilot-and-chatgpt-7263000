@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("clear search restores all bugs @11-search-board AC4", async ({ page, request }) => {
+test("clear search restores all bugs", {
+  tag: ["@11-search-board"],
+  annotation: { type: "requirement", description: "11-search-board AC4" },
+}, async ({ page, request }) => {
   const matching = await bugs.create(request, { title: `filter-match-${Date.now()}` });
   const other = await bugs.create(request, { title: `filter-other-${Date.now()}` });
   await page.reload();

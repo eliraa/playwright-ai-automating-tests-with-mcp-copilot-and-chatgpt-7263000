@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("clicking a row opens the bug details @09-edit-bug AC1", async ({ page, request }) => {
+test("clicking a row opens the bug details", {
+  tag: ["@09-edit-bug"],
+  annotation: { type: "requirement", description: "09-edit-bug AC1" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `open-edit-${Date.now()}`, severity: "high" });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
@@ -26,7 +29,10 @@ test("clicking a row opens the bug details @09-edit-bug AC1", async ({ page, req
   await expect(dialog.getByRole("button", { name: "Cancel" })).toBeVisible();
 });
 
-test("edit modal makes ID read-only and other fields editable @09-edit-bug AC2", async ({ page, request }) => {
+test("edit modal makes ID read-only and other fields editable", {
+  tag: ["@09-edit-bug"],
+  annotation: { type: "requirement", description: "09-edit-bug AC2" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `editable-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
@@ -37,7 +43,10 @@ test("edit modal makes ID read-only and other fields editable @09-edit-bug AC2",
   }
 });
 
-test("edit severity dropdown uses severity colors @09-edit-bug AC3", async ({ page, request }) => {
+test("edit severity dropdown uses severity colors", {
+  tag: ["@09-edit-bug"],
+  annotation: { type: "requirement", description: "09-edit-bug AC3" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `severity-edit-${Date.now()}`, severity: "high" });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
@@ -46,7 +55,10 @@ test("edit severity dropdown uses severity colors @09-edit-bug AC3", async ({ pa
   await expect(severity).toHaveClass(/severity-select-high/);
 });
 
-test("clicking edit backdrop preserves changes @09-edit-bug AC4", async ({ page, request }) => {
+test("clicking edit backdrop preserves changes", {
+  tag: ["@09-edit-bug"],
+  annotation: { type: "requirement", description: "09-edit-bug AC4" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `edit-backdrop-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
@@ -59,7 +71,10 @@ test("clicking edit backdrop preserves changes @09-edit-bug AC4", async ({ page,
   await expect(dialog.getByLabel("Title")).toHaveValue("Unsaved title");
 });
 
-test("saving edit changes persists the new value @09-edit-bug AC5", async ({ page, request }) => {
+test("saving edit changes persists the new value", {
+  tag: ["@09-edit-bug"],
+  annotation: { type: "requirement", description: "09-edit-bug AC5" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `edit-save-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
@@ -75,7 +90,10 @@ test("saving edit changes persists the new value @09-edit-bug AC5", async ({ pag
 });
 
 for (const closeAction of ["Cancel", "Close", "Escape"] as const) {
-  test(`${closeAction} discards edit changes @09-edit-bug AC6 AC7 AC8`, async ({ page, request }) => {
+  test(`${closeAction} discards edit changes`, {
+    tag: ["@09-edit-bug"],
+    annotation: { type: "requirement", description: "09-edit-bug AC6 AC7 AC8" },
+  }, async ({ page, request }) => {
     const bug = await bugs.create(request, { title: `edit-cancel-${closeAction}-${Date.now()}` });
     await page.reload();
     await page.getByText(bug.title, { exact: true }).click();
@@ -92,14 +110,20 @@ for (const closeAction of ["Cancel", "Close", "Escape"] as const) {
   });
 }
 
-test("edit Save is disabled when there are no changes @09-edit-bug AC9", async ({ page, request }) => {
+test("edit Save is disabled when there are no changes", {
+  tag: ["@09-edit-bug"],
+  annotation: { type: "requirement", description: "09-edit-bug AC9" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `no-changes-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("button", { name: "Save" })).toBeDisabled();
 });
 
-test("edit Save is disabled when a required value is blank @09-edit-bug AC10", async ({ page, request }) => {
+test("edit Save is disabled when a required value is blank", {
+  tag: ["@09-edit-bug"],
+  annotation: { type: "requirement", description: "09-edit-bug AC10" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `blank-edit-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();

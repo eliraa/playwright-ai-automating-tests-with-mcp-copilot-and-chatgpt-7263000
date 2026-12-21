@@ -31,7 +31,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 // CB-001 (specs/testing/create-bug.md): create and save a HIGH bug; verify it on the board and after a reload.
-test("CB-001 user can create a HIGH bug and see it on the board and after reload @06-create-bug AC3", async ({
+test("CB-001 user can create a HIGH bug and see it on the board and after reload", {
+  tag: ["@06-create-bug"],
+  annotation: { type: "requirement", description: "06-create-bug AC3" },
+}, async ({
   page,
   request,
 }) => {

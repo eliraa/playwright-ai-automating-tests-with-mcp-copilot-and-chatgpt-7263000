@@ -5,7 +5,10 @@ test.beforeEach(async ({ page }) => {
   await login(page);
 });
 
-test("clicking the create-bug backdrop preserves the open modal @06-create-bug AC7", async ({ page }) => {
+test("clicking the create-bug backdrop preserves the open modal", {
+  tag: ["@06-create-bug"],
+  annotation: { type: "requirement", description: "06-create-bug AC7" },
+}, async ({ page }) => {
   await page.getByRole("button", { name: "New Bug" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Title").fill(`backdrop-${Date.now()}`);

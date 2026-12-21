@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("board severity badges use distinct severity classes and design tokens @08-board-severity AC1 AC2 AC3 AC4", async ({ page, request }) => {
+test("board severity badges use distinct severity classes and design tokens", {
+  tag: ["@08-board-severity"],
+  annotation: { type: "requirement", description: "08-board-severity AC1 AC2 AC3 AC4" },
+}, async ({ page, request }) => {
   const high = await bugs.create(request, { title: `color-high-${Date.now()}`, severity: "high" });
   const mid = await bugs.create(request, { title: `color-mid-${Date.now()}`, severity: "mid" });
   const low = await bugs.create(request, { title: `color-low-${Date.now()}`, severity: "low" });

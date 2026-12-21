@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("search normalizes case, whitespace, and punctuation @11-search-board AC3", async ({ page, request }) => {
+test("search normalizes case, whitespace, and punctuation", {
+  tag: ["@11-search-board"],
+  annotation: { type: "requirement", description: "11-search-board AC3" },
+}, async ({ page, request }) => {
   const loginTitle = await bugs.create(request, { title: `Login fails ${Date.now()}` });
   const hyphenatedTitle = await bugs.create(request, { title: `Issue with log-in ${Date.now()}` });
   const other = await bugs.create(request, { title: `Checkout issue ${Date.now()}` });

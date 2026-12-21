@@ -5,7 +5,10 @@ test.beforeEach(async ({ page }) => {
   await login(page);
 });
 
-test("New Bug opens a modal with the required fields @06-create-bug AC1", async ({ page }) => {
+test("New Bug opens a modal with the required fields", {
+  tag: ["@06-create-bug"],
+  annotation: { type: "requirement", description: "06-create-bug AC1" },
+}, async ({ page }) => {
   await page.getByRole("button", { name: "New Bug" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();

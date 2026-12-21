@@ -5,7 +5,10 @@ test.beforeEach(async ({ page }) => {
   await login(page);
 });
 
-test("blank required create-bug fields block saving @06-create-bug AC8", async ({ page }) => {
+test("blank required create-bug fields block saving", {
+  tag: ["@06-create-bug"],
+  annotation: { type: "requirement", description: "06-create-bug AC8" },
+}, async ({ page }) => {
   await page.getByRole("button", { name: "New Bug" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Owner").fill("");

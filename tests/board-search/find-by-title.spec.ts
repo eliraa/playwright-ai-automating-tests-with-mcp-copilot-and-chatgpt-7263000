@@ -30,7 +30,10 @@ test.describe("Board Search", () => {
     await expect(page).toHaveURL(/\/board$/);
   });
 
-  test("BS-001 find an existing bug by its title @11-search-board AC2", async ({
+  test("BS-001 find an existing bug by its title", {
+    tag: ["@11-search-board"],
+    annotation: { type: "requirement", description: "11-search-board AC2" },
+  }, async ({
     page,
     request,
   }) => {

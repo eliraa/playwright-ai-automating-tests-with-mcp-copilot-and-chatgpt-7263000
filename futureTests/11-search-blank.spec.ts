@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("blank search shows all bugs @11-search-board AC1", async ({ page, request }) => {
+test("blank search shows all bugs", {
+  tag: ["@11-search-board"],
+  annotation: { type: "requirement", description: "11-search-board AC1" },
+}, async ({ page, request }) => {
   const first = await bugs.create(request, { title: `search-blank-first-${Date.now()}` });
   const second = await bugs.create(request, { title: `search-blank-second-${Date.now()}` });
   await page.reload();

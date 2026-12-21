@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("new bugs start Open and appear in the Open view @13-bug-status AC1", async ({ page }) => {
+test("new bugs start Open and appear in the Open view", {
+  tag: ["@13-bug-status"],
+  annotation: { type: "requirement", description: "13-bug-status AC1" },
+}, async ({ page }) => {
   const title = `new-open-${Date.now()}`;
   await page.getByRole("button", { name: "New Bug" }).click();
   const dialog = page.getByRole("dialog");
@@ -23,7 +26,10 @@ test("new bugs start Open and appear in the Open view @13-bug-status AC1", async
   await expect(page.getByText(title, { exact: true })).toBeVisible();
 });
 
-test("edit modal can change a bug's state @13-bug-status AC2", async ({ page, request }) => {
+test("edit modal can change a bug's state", {
+  tag: ["@13-bug-status"],
+  annotation: { type: "requirement", description: "13-bug-status AC2" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `edit-state-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
@@ -37,7 +43,10 @@ test("edit modal can change a bug's state @13-bug-status AC2", async ({ page, re
   expect((await response.json()).state).toBe("CLOSED");
 });
 
-test("Open is the default board state filter @13-bug-status AC3", async ({ page, request }) => {
+test("Open is the default board state filter", {
+  tag: ["@13-bug-status"],
+  annotation: { type: "requirement", description: "13-bug-status AC3" },
+}, async ({ page, request }) => {
   const open = await bugs.create(request, { title: `open-default-${Date.now()}` });
   const closed = await bugs.create(request, { title: `closed-default-${Date.now()}` });
   // Close the bug through the API: faster and independent of the edit modal, which has its own test (AC2).
@@ -51,7 +60,10 @@ test("Open is the default board state filter @13-bug-status AC3", async ({ page,
   await expect(page.getByText(closed.title, { exact: true })).toHaveCount(0);
 });
 
-test("Closed filter shows only closed bugs @13-bug-status AC4", async ({ page, request }) => {
+test("Closed filter shows only closed bugs", {
+  tag: ["@13-bug-status"],
+  annotation: { type: "requirement", description: "13-bug-status AC4" },
+}, async ({ page, request }) => {
   const open = await bugs.create(request, { title: `open-filter-${Date.now()}` });
   const closed = await bugs.create(request, { title: `closed-filter-${Date.now()}` });
   await request.put(`/api/bugs/${closed.id}`, { data: { ...closed, state: "closed" } });
@@ -61,7 +73,10 @@ test("Closed filter shows only closed bugs @13-bug-status AC4", async ({ page, r
   await expect(page.getByText(open.title, { exact: true })).toHaveCount(0);
 });
 
-test("sorting applies within the selected state @13-bug-status AC5", async ({ page, request }) => {
+test("sorting applies within the selected state", {
+  tag: ["@13-bug-status"],
+  annotation: { type: "requirement", description: "13-bug-status AC5" },
+}, async ({ page, request }) => {
   const prefix = `state-sort-${Date.now()}`;
   const zulu = await bugs.create(request, { title: `${prefix}-zulu` });
   const alpha = await bugs.create(request, { title: `${prefix}-alpha` });
@@ -72,7 +87,10 @@ test("sorting applies within the selected state @13-bug-status AC5", async ({ pa
   await expect(rows.last()).toContainText(zulu.title);
 });
 
-test("search and state filters apply together @13-bug-status AC6", async ({ page, request }) => {
+test("search and state filters apply together", {
+  tag: ["@13-bug-status"],
+  annotation: { type: "requirement", description: "13-bug-status AC6" },
+}, async ({ page, request }) => {
   const open = await bugs.create(request, { title: `combined-open-${Date.now()}` });
   const closed = await bugs.create(request, { title: `combined-closed-${Date.now()}` });
   await request.put(`/api/bugs/${closed.id}`, { data: { ...closed, state: "closed" } });
@@ -83,7 +101,10 @@ test("search and state filters apply together @13-bug-status AC6", async ({ page
   await expect(page.getByText(open.title, { exact: true })).toHaveCount(0);
 });
 
-test("empty selected state shows no-matches message @13-bug-status AC7", async ({ page, request }) => {
+test("empty selected state shows no-matches message", {
+  tag: ["@13-bug-status"],
+  annotation: { type: "requirement", description: "13-bug-status AC7" },
+}, async ({ page, request }) => {
   await bugs.create(request, { title: `only-open-${Date.now()}` });
   await page.reload();
   await page.getByRole("button", { name: "Closed" }).click();

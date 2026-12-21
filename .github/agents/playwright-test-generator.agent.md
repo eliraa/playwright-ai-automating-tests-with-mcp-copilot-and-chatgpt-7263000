@@ -49,7 +49,11 @@ application behavior.
   - File should contain single test
   - File name must be fs-friendly scenario name
   - Test must be placed in a describe matching the top-level test plan item
-  - Test title must match the scenario name
+  - Test title must match the scenario name. It contains only the Test Case ID (if the plan has one) and the
+    descriptive name: never `@tags`, `AC` references or other metadata in the title
+  - Put tags in Playwright's native `tag` property and requirement/acceptance-criteria references in the native
+    `annotation` property (`{ type: "requirement", description: "<feature> AC<n>" }`); do not invent metadata
+    (see the "Playwright test naming and metadata convention" section in CLAUDE.md)
   - Includes a comment with the step text before each step execution. Do not duplicate comments if step requires
     multiple actions.
   - Always use best practices from the log when generating tests.
@@ -76,7 +80,10 @@ application behavior.
    // seed: tests/seed.spec.ts
 
    test.describe('Adding New Todos', () => {
-     test('Add Valid Todo', async ({ page }) => {
+     test('Add Valid Todo', {
+       tag: ['@todos'],
+       annotation: { type: 'requirement', description: 'todos AC1' },
+     }, async ({ page }) => {
        // 1. Click in the "What needs to be done?" input field
        await page.click(...);
 

@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("search preserves sorting @11-search-board AC5", async ({ page, request }) => {
+test("search preserves sorting", {
+  tag: ["@11-search-board"],
+  annotation: { type: "requirement", description: "11-search-board AC5" },
+}, async ({ page, request }) => {
   const prefix = `sort-search-${Date.now()}`;
   const titles = [`${prefix}-zulu`, `${prefix}-alpha`];
   for (const title of titles) {

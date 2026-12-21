@@ -5,7 +5,10 @@ test.beforeEach(async ({ page }) => {
   await login(page);
 });
 
-test("Cancel closes the create-bug modal without saving @06-create-bug AC4", async ({ page, request }) => {
+test("Cancel closes the create-bug modal without saving", {
+  tag: ["@06-create-bug"],
+  annotation: { type: "requirement", description: "06-create-bug AC4" },
+}, async ({ page, request }) => {
   const title = `cancelled-${Date.now()}`;
   await page.getByRole("button", { name: "New Bug" }).click();
   const dialog = page.getByRole("dialog");

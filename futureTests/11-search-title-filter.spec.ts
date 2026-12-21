@@ -11,7 +11,10 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("search filters bugs by title @11-search-board AC2", async ({ page, request }) => {
+test("search filters bugs by title", {
+  tag: ["@11-search-board"],
+  annotation: { type: "requirement", description: "11-search-board AC2" },
+}, async ({ page, request }) => {
   const matching = await bugs.create(request, { title: `login-${Date.now()}` });
   const other = await bugs.create(request, { title: `checkout-${Date.now()}` });
   await page.reload();

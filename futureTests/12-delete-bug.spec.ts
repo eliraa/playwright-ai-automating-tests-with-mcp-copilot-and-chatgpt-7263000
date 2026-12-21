@@ -11,14 +11,20 @@ test.afterEach(async ({ request }) => {
   await bugs.cleanup(request);
 });
 
-test("edit modal exposes a Delete button @12-delete-bug AC1", async ({ page, request }) => {
+test("edit modal exposes a Delete button", {
+  tag: ["@12-delete-bug"],
+  annotation: { type: "requirement", description: "12-delete-bug AC1" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `delete-button-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("button", { name: "Delete" })).toBeVisible();
 });
 
-test("deleting a bug removes it and closes the modal @12-delete-bug AC2", async ({ page, request }) => {
+test("deleting a bug removes it and closes the modal", {
+  tag: ["@12-delete-bug"],
+  annotation: { type: "requirement", description: "12-delete-bug AC2" },
+}, async ({ page, request }) => {
   const bug = await bugs.create(request, { title: `delete-me-${Date.now()}` });
   await page.reload();
   await page.getByText(bug.title, { exact: true }).click();
