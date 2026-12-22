@@ -17,6 +17,7 @@ This document records, in short form, where the user reviewed, challenged, corre
 | 02_03 | Planner Agent, exploratory execution, spec-driven review and practical exercise | Descriptive |
 | 03_01 | Converting test plans into Playwright test scripts | Confirmed instructor title |
 | 03_02 | Atomic tests and shared helper refactoring | Descriptive |
+| 03_03 | Splitting the Search Grand Tour into atomic tests (instructor repo branches `03_03b`/`03_03e`) | Lesson title not recorded |
 
 Course material is separated from refactoring initiated during this work (for example the `CLAUDE.md` safety rules, `expectedStatus` and the documentation reorganization); where a finer split is not recorded, entries say so.
 
@@ -27,7 +28,7 @@ Course material is separated from refactoring initiated during this work (for ex
 
 Each entry separates who **identified** the problem, who **proposed** the solution, who **implemented** it (Claude Code, unless stated) and who **verified** it. Relaying a prompt written by ChatGPT does not mean the user independently found every issue or designed every solution. These entries show review and direction; they do not claim that the user wrote the code or that the user's understanding of the implementation was tested.
 
-Session documents: [02_02](docs/claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md) · [02_03 (12-19)](docs/claude-chats/2026-12-19_02_03_01.md) · [03_01](docs/claude-chats/2026-12-20_03_01_01.md) · [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
+Session documents: [02_02](docs/claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md) · [02_03 (12-19)](docs/claude-chats/2026-12-19_02_03_01.md) · [03_01](docs/claude-chats/2026-12-20_03_01_01.md) · [03_02](docs/claude-chats/2026-12-21_03_02_01.md) · [03_03](docs/claude-chats/2026-12-22_03_03_01.md)
 
 ## Independent Human Contributions
 
@@ -43,6 +44,7 @@ Session documents: [02_02](docs/claude-chats/2026-12-14_02_02_01.md) · [02_03 (
 | [HR-017](#hr-017-seed-test-stays-a-starting-point-not-run-alone) | Corrected ChatGPT's recommendation to execute the seed test separately, referring to the instructor's guidance | Following the course workflow over AI advice |
 | [HR-019](#hr-019-chat-sessions-and-git-branches-are-different-boundaries) | Identified the distinction between chat session boundaries and Git branch documentation boundaries | Traceability of documentation to repository state |
 | [HR-020](#hr-020-documentation-kept-proportional) | Challenged excessive documentation complexity and unnecessary file creation | Proportionality |
+| [HR-023](#hr-023-instructors-search-scenarios-preserved) | Challenged putting the unique token into the search query and kept the review within the instructor's three original scenarios | Preserving exercise scope; critical evaluation of AI advice |
 
 ## Summary of all entries
 
@@ -69,6 +71,8 @@ Session documents: [02_02](docs/claude-chats/2026-12-14_02_02_01.md) · [02_03 (
 | HR-019 | 03_02 | Session versus branch documentation boundaries | User-identified |
 | HR-020 | 02_03 to 03_02 | Documentation kept proportional | User-identified; structure collaborative |
 | HR-021 | 03_02 | Scrutiny of Python-based file edits | User scrutiny of AI tooling |
+| HR-022 | 03_03 | Code review of the atomic search tests | AI-identified, user-directed |
+| HR-023 | 03_03 | Instructor's search scenarios preserved | User-identified; final decision collaborative |
 
 ---
 
@@ -222,6 +226,22 @@ Session documents: [02_02](docs/claude-chats/2026-12-14_02_02_01.md) · [02_03 (
 - **Outcome:** No rule requiring native Edit operations was added to `CLAUDE.md`; none is claimed.
 - **Competency:** Questioning how AI tools change files.
 
+## Branch 03_03
+
+### HR-022: Code review of the atomic search tests
+- **AI work:** Claude Code split the instructor's Search Grand Tour into three atomic tests (`tests/search-bug/search-atomic.spec.ts`) and described the per-test title token as preventing parallel tests from seeing each other's rows.
+- **Attribution:** AI-identified, user-directed. ChatGPT reviewed the file and identified the findings *(ext.)*; the user relayed and directed the review. Claude Code made the mistake (the comment) and corrected it.
+- **Findings *(ext.)*:** the three tests follow the atomic structure and Arrange-Act-Assert. The token prevents duplicate locator matches but does not isolate search results from other parallel tests (the comment was misleading). The first test shows the ten matching bugs but does not independently prove that non-matching results are excluded. The module-level tracker, a redundant type declaration and position-based separation of test data are maintainability concerns, not blocking issues.
+- **Outcome and evidence:** only the comment was corrected (`tsc` exit 0). The assertion limitation and maintainability points are documented, not refactored.
+- **Session:** [03_03](docs/claude-chats/2026-12-22_03_03_01.md)
+
+### HR-023: Instructor's search scenarios preserved
+- **AI work:** ChatGPT considered `.fill(token)` and then proposed adding a non-matching bug to the first test *(ext.)*.
+- **Attribution:** User-identified (the challenge to unnecessary changes and the preservation of the instructor's scope); the final decision was collaborative. The user questioned whether the token had to be in the search query and independently proposed `.fill(token)`; the discussion showed that it would change the original search behavior. The user then redirected the review to the instructor's three scenarios, and ChatGPT withdrew the non-matching-bug recommendation because it would overlap with the subset-matching scenario *(ext.)*.
+- **Outcome:** the three behaviors (all, subset, no matches), queries, data and assertions were preserved; no test logic was changed.
+- **Competency:** Preserving exercise scope; critical evaluation of AI advice.
+- **Session:** [03_03](docs/claude-chats/2026-12-22_03_03_01.md)
+
 ---
 
 ## Remaining uncertainty
@@ -230,6 +250,7 @@ Session documents: [02_02](docs/claude-chats/2026-12-14_02_02_01.md) · [02_03 (
 - Only the 03_01 lesson title is confirmed; the other lesson descriptions are descriptive. Instructor explanations and the instructor's exact guidance (seed test) are not recorded.
 - The origin of the three older test plans and who first noticed the `AGENTS.md` issue are not recorded.
 - The exact date of the Python-edit question (branch 03_02) is not confirmed.
+- The 03_03 review and discussion (HR-022, HR-023) come only from the user's ChatGPT conversation; the lesson title and the instructor's explanations are not recorded.
 
 ## Maintenance
 

@@ -46,7 +46,8 @@ application behavior.
   - Use the step description as the intent for each Playwright tool call.
 - Retrieve generator log via `generator_read_log`
 - Immediately after reading the test log, invoke `generator_write_test` with the generated source code
-  - File should contain single test
+  - File should contain single test. Write atomic tests, not Grand Tours: one primary behavior, Arrange-Act-Assert,
+    independent of other tests, with isolated data that is safe for parallel runs (see "Atomic test design" in CLAUDE.md)
   - File name must be fs-friendly scenario name
   - Test must be placed in a describe matching the top-level test plan item
   - Test title must match the scenario name. It contains only the Test Case ID (if the plan has one) and the
