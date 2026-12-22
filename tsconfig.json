@@ -15,6 +15,7 @@
   "include": [
     "tests/**/*.ts",
     "futureTests/**/*.ts",
+    "helpers/**/*.ts",
     "playwright.config.ts"
   ]
 }

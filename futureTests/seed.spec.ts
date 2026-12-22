@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { login } from "./test-helpers";
+import { login } from "../helpers/test-helpers";
 
 test("seed", {tag: '@seed' }, async ({ page }) => {
   await login(page);

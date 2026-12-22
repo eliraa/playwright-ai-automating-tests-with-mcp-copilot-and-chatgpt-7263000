@@ -1,31 +1,16 @@
-import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import {
+  buildBug,
+  createBugTracker,
+  getBugs,
+  login,
+  uniqueTitle,
+} from "../helpers/test-helpers";
 
-interface UserCredential {
-  username: string;
-  password: string;
-}
-
-interface Bug {
-  id: number | string;
-  title: string;
-  severity: string;
-  owner: string;
-  description: string;
-  state: string;
-}
-
-const users = JSON.parse(
-  readFileSync(new URL("../users.json", import.meta.url), "utf8"),
-) as UserCredential[];
-const user = users[0];
-if (!user) throw new Error("users.json must contain at least one user.");
+const bugs = createBugTracker();
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/login");
-  await page.getByLabel("Username").fill(user.username);
-  await page.getByLabel("Password").fill(user.password);
-  await page.getByRole("button", { name: "Login" }).click();
+  await login(page);
   // Wait for the board, otherwise the test starts while login is still in flight.
   await expect(page).toHaveURL(/\/board$/);
 });
@@ -34,25 +19,17 @@ test.beforeEach(async ({ page }) => {
 test("CB-001 user can create a HIGH bug and see it on the board and after reload", {
   tag: ["@06-create-bug"],
   annotation: { type: "requirement", description: "06-create-bug AC3" },
-}, async ({
-  page,
-  request,
-}) => {
-  // Unique title (timestamp + random) so parallel runs and other tests never collide.
-  const unique = `QA-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const bug = {
-    title: `Login fails with special characters ${unique}`,
-    severity: "HIGH", // value we pick in the dropdown
-    owner: user.username, // keep the prefilled value
+}, async ({ page, request }) => {
+  // Arrange: scenario data (unique title); the owner stays the prefilled signed-in user.
+  const bug = buildBug({
+    title: uniqueTitle("Login fails with special characters"),
+    severity: "high",
     description: "When I use < and > in my password, login fails.",
-  };
-
-  const getBugs = async () => (await (await request.get("/api/bugs")).json()) as Bug[];
+  });
   // Rows are role=button elements that contain the cells id, severity, title, owner.
   const boardRow = () =>
     page.getByRole("button").filter({ has: page.getByText(bug.title, { exact: true }) });
-
-  const preExistingIds = new Set((await getBugs()).map((b) => String(b.id)));
+  const preExistingIds = new Set((await getBugs(request)).map((b) => String(b.id)));
 
   try {
     // Step 1: open the modal (AC1)
@@ -67,7 +44,7 @@ test("CB-001 user can create a HIGH bug and see it on the board and after reload
     await expect(dialog.getByRole("button", { name: "Save" })).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Cancel" })).toBeVisible();
 
-    // Step 2: fill the form, keeping the prefilled Owner
+    // Step 2: fill the form through the UI, keeping the prefilled Owner
     await expect(dialog.getByLabel("Owner")).toHaveValue(bug.owner);
     await dialog.getByLabel("Title").fill(bug.title);
     await dialog.getByLabel("Severity").selectOption(bug.severity);
@@ -93,10 +70,10 @@ test("CB-001 user can create a HIGH bug and see it on the board and after reload
     const boardId = (await cells.nth(0).innerText()).trim();
 
     // Step 5: the API proves all four fields were stored
-    const saved = (await getBugs()).filter((b) => b.title === bug.title);
+    const saved = (await getBugs(request)).filter((b) => b.title === bug.title);
     expect(saved).toHaveLength(1);
     const stored = saved[0]!;
-    expect(stored).toMatchObject(bug);
+    expect(stored).toMatchObject({ ...bug, severity: "HIGH" });
     expect(Number.isInteger(Number(stored.id))).toBe(true);
     expect(preExistingIds.has(String(stored.id))).toBe(false);
     expect(boardId).toBe(String(stored.id));
@@ -109,16 +86,19 @@ test("CB-001 user can create a HIGH bug and see it on the board and after reload
     await expect(reloaded.nth(0)).toHaveText(String(stored.id));
     await expect(reloaded.nth(1)).toHaveText("HIGH");
     await expect(reloaded.nth(3)).toHaveText(bug.owner);
-    expect((await getBugs()).filter((b) => b.title === bug.title)).toHaveLength(1);
+    expect((await getBugs(request)).filter((b) => b.title === bug.title)).toHaveLength(1);
   } finally {
-    // Postcondition: runs even if an assertion fails; deletes only this test's bugs.
-    for (const b of (await getBugs()).filter((b) => b.title === bug.title)) {
-      await request.delete(`/api/bugs/${b.id}`);
+    // Postcondition (always runs): register the UI-created bug by its unique title, then delete
+    // only the bugs this test created. Cleanup is attempted even if the lookup throws.
+    try {
+      await bugs.trackByTitle(request, bug.title);
+    } finally {
+      await bugs.cleanup(request);
     }
   }
 
   // Cleanup verification: the bug is gone from the API and from the board.
-  expect((await getBugs()).some((b) => b.title === bug.title)).toBe(false);
+  expect((await getBugs(request)).some((b) => b.title === bug.title)).toBe(false);
   await page.reload();
   await expect(page.getByText(bug.title, { exact: true })).toHaveCount(0);
 });

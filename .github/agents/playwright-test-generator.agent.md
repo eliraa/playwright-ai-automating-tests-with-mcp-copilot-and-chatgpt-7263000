@@ -56,6 +56,12 @@ application behavior.
     (see the "Playwright test naming and metadata convention" section in CLAUDE.md)
   - Includes a comment with the step text before each step execution. Do not duplicate comments if step requires
     multiple actions.
+  - Reuse the shared helpers in `helpers/test-helpers.ts` (`login`, `uniqueTitle`/`uniqueToken`, `buildBug`,
+    `getBugs`, `createBugTracker`: `create`, `track`, `trackByTitle`, `trackByPrefix`, `cleanup`) before writing any new setup,
+    login, data, API or cleanup code. Read that file first; do not duplicate its logic in the test. Add a small
+    function there only when a needed technical step does not exist. No new helper files, Page Objects or custom
+    fixtures. Keep scenario data, UI actions and business assertions visible in the test, and delete only the
+    data the test created (see "Shared Playwright helpers" in CLAUDE.md)
   - Always use best practices from the log when generating tests.
 
    <example-generation>

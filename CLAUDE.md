@@ -183,3 +183,21 @@ test(
 ```
 
 The Generator Agent workflow (`.github/agents/playwright-test-generator.agent.md`) must follow this convention when it calls `generator_write_test`. Changing the metadata format must not change test logic, assertions, locators, data, cleanup or which tests are in the active suite.
+
+
+# Shared Playwright helpers (reuse before adding)
+
+Shared technical helpers live in one file, `helpers/test-helpers.ts`. Tests in `tests/` and `futureTests/` import from `../helpers/test-helpers` (or `../../helpers/test-helpers` in a subfolder).
+
+- **Reuse first.** Before writing any new setup, login, data, API or cleanup code, read `helpers/test-helpers.ts` and use what exists: `login`, `user`/`users`, `uniqueId`, `uniqueToken`, `uniqueTitle`, `buildBug`, `getBugs`, and `createBugTracker()` (`create`, `track`, `trackByTitle`, `trackByPrefix`, `forget`, `cleanup`). Do not copy this logic into a test file.
+- **Add to the helper only when needed:** if a technical step is needed by more than one test and does not exist yet, add one small function to `helpers/test-helpers.ts` instead of duplicating it. Do not create additional helper files, classes, Page Object Models or custom fixtures.
+- **Keep the test readable (Arrange-Act-Assert).** Scenario-specific data, UI actions and business assertions stay visible in the test; only repetitive technical details go in helpers.
+- **Cleanup deletes only what the test created:** create bugs through `bugs.create` (API setup) or register UI-created bugs with `bugs.track`/`bugs.trackByTitle` (or `bugs.trackByPrefix` for a unique per-run prefix), and call `bugs.cleanup(request)` in `afterEach` or `finally`, nested so that cleanup still runs when the lookup throws. Never delete pre-existing records.
+- A scenario that tests creating a bug (for example CB-001) must still create it through the UI; API setup is for the data a scenario needs but does not test.
+
+
+# Filesystem safety rules
+
+- **Never create temporary git worktrees (or any copy of the project) that contain junctions or symlinks to the project's `node_modules` directory.** Removing such a worktree, or deleting a junction with the wrong command, follows the link and deletes the real `node_modules` (this happened on 2026-12-21 and also crashed the running backend). To compare against an older version, use `git show <rev>:<path>`, `git diff`, or a fresh copy with its own `npm ci`.
+- **Never perform destructive filesystem operations without explicit user approval.** This includes `rm -rf`, `git worktree remove --force`, `git clean`, recursive deletes, deleting or replacing directories, `npm ci` on an existing `node_modules`, and removing junctions. Verify the exact target first (including whether it is a link), and ask. Deleting test data this session created, by its tracked ID, is the only exception.
+

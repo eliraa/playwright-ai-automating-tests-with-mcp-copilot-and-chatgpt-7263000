@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createBugTracker, login } from "./test-helpers";
+import { createBugTracker, login } from "../helpers/test-helpers";
 
 const bugs = createBugTracker();
 
