@@ -27,7 +27,7 @@ Course material is separated from refactoring initiated during this work (for ex
 
 Each entry separates who **identified** the problem, who **proposed** the solution, who **implemented** it (Claude Code, unless stated) and who **verified** it. Relaying a prompt written by ChatGPT does not mean the user independently found every issue or designed every solution. These entries show review and direction; they do not claim that the user wrote the code or that the user's understanding of the implementation was tested.
 
-Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14)](claude-chats/2026-12-14_02_03_01.md) · [02_03 (12-19)](claude-chats/2026-12-19_02_03_01.md) · [03_01](claude-chats/2026-12-20_03_01_01.md) · [03_02](claude-chats/2026-12-21_03_02_01.md)
+Session documents: [02_02](docs/claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md) · [02_03 (12-19)](docs/claude-chats/2026-12-19_02_03_01.md) · [03_01](docs/claude-chats/2026-12-20_03_01_01.md) · [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ## Independent Human Contributions
 
@@ -79,7 +79,7 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **Attribution:** Collaborative correction. Who first noticed is not recorded. Moving the rules to `CLAUDE.md` was requested by the user (Verified); Claude Code implemented it; `git` history (`db964a2`) verifies it.
 - **Outcome:** Rules live in `CLAUDE.md`; `AGENTS.md` is only a pointer; `docs/claude-chats/` was created.
 - **Competency:** Placing agent instructions where the tool reads them, without duplication.
-- **Session:** [02_02](claude-chats/2026-12-14_02_02_01.md)
+- **Session:** [02_02](docs/claude-chats/2026-12-14_02_02_01.md)
 
 ## Branch 02_03
 
@@ -89,7 +89,7 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **User contribution:** Asked for one comprehensive plan and one feature plan, a content comparison, approval before deletion, and a check of the unique details against the feature specs ("Do not treat observed application behavior as a confirmed requirement").
 - **Outcome and evidence:** Claude Code showed `plan-backup.md` identical after path normalization, mapped all 18 scenarios of `06-create-bug.md`, removed two files with `git rm` after approval; commit `8058dd9`.
 - **Competency:** Test asset hygiene; traceability to requirements; approval-gated deletion.
-- **Session:** [02_03 (12-14)](claude-chats/2026-12-14_02_03_01.md)
+- **Session:** [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md)
 
 ### HR-003: The happy path must be Scenario 1
 - **AI work:** The plan Claude Code wrote listed modal inspection first. When asked to run "the first scenario", Claude Code followed that order. This is not recorded as an independent AI execution error.
@@ -97,7 +97,7 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **User contribution:** Required the successful create-and-save flow to be Scenario 1 and to be executed first, including persistence after reload.
 - **Outcome and evidence:** Plan reordered; `CB-001` run, 7 of 7 steps passed, test bug deleted.
 - **Competency:** Test prioritization (critical path first).
-- **Session:** [02_03 (12-14)](claude-chats/2026-12-14_02_03_01.md)
+- **Session:** [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md)
 
 ### HR-004: Create Bug plan reviewed against the specs
 - **AI work:** The first plan encoded observed behavior as expected results (default `MID`, trimming, duplicate titles).
@@ -105,14 +105,14 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **User contribution:** Approved with conditions: keep length testing exploratory and invent no limits (F-01); verify the documented API contract before relaxing severity assertions (F-07); remove only real duplicates (F-15); defer F-24 and F-25.
 - **Outcome and evidence:** Plan rewritten (28 scenarios, `[Spec]`/`[Observed]`/`[Impl]`/`[Exploratory]` tags, 13 requirement clarifications). For F-07 Claude Code searched `specs/` and found no documented response shape, status code or casing; commit `8cce3e9`.
 - **Competency:** Directing a spec-driven review; approving AI findings selectively.
-- **Session:** [02_03 (12-14)](claude-chats/2026-12-14_02_03_01.md)
+- **Session:** [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md)
 
 ### HR-005: Exploratory result and coverage reporting
 - **AI work:** The rewritten plan had no rule for undefined behavior, and "9 of 9 criteria covered" could be read as executed.
 - **Attribution:** AI-identified reporting improvements, user-directed. The user's pre-commit instruction (Verified) required that exploratory scenarios not receive PASS automatically and that design coverage be separated from execution coverage.
 - **Outcome and evidence:** Claude Code added a "Recording results" convention and an "Execution coverage" table (2 of 28 executed); commit `8cce3e9`. `OBSERVED` is the reporting convention adopted in this project for undefined behavior, not a universal rule for exploratory testing; it was used for BS-008, BS-016 and BS-017.
 - **Competency:** Requiring unambiguous status semantics.
-- **Sessions:** [02_03 (12-14)](claude-chats/2026-12-14_02_03_01.md), [02_03 (12-19)](claude-chats/2026-12-19_02_03_01.md)
+- **Sessions:** [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md), [02_03 (12-19)](docs/claude-chats/2026-12-19_02_03_01.md)
 
 ### HR-006: Board Search plan review and approval conditions
 - **AI work:** Claude Code's first 16-scenario plan.
@@ -120,7 +120,7 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **User contribution:** Relayed the review points and approved with conditions: independent expected sets (F-08), exploratory boundaries without invented limits (F-12), cleanup by tracked IDs with a run-prefix fallback, never deleting pre-existing records (F-17).
 - **Outcome and evidence:** 17 scenarios; execution 13 PASS, 1 FAIL (BS-006, BUG-001 reproduced), 3 OBSERVED; cleanup confirmed, the six pre-existing bugs unchanged; commit `590c864`.
 - **Competency:** Approving and directing a plan review; insisting on independent oracles and safe cleanup.
-- **Session:** [02_03 (12-19)](claude-chats/2026-12-19_02_03_01.md)
+- **Session:** [02_03 (12-19)](docs/claude-chats/2026-12-19_02_03_01.md)
 
 ## Branch 03_01
 
@@ -129,14 +129,14 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **Attribution:** User-identified: the user noticed an automated Create Bug test already existed. The correction prompt was formulated by ChatGPT *(ext.)*.
 - **Outcome and evidence:** Claude Code extended `tests/06-create-bug-save.spec.ts` only where CB-001 coverage was missing; the Generator tools were not used for it (edited directly). The first run failed on severity casing and was fixed. `npm test` 2 passed.
 - **Competency:** Gap analysis between plan and existing automation.
-- **Session:** [03_01](claude-chats/2026-12-20_03_01_01.md)
+- **Session:** [03_01](docs/claude-chats/2026-12-20_03_01_01.md)
 
 ### HR-008: Generator exercise redirected to Board Search
 - **AI work:** ChatGPT first recommended implementing CB-001 even though a Create Bug test already existed, and then suggested CB-002 *(ext.)*.
 - **Attribution:** User-identified course alignment correction *(ext.)*: the user challenged that direction and pointed out that the Generator exercise should use the Board Search plan created in the previous chapter's practical exercise. ChatGPT then provided the corrected BS-001 Generator prompt; the user relayed it and Claude Code executed it with the Playwright MCP Generator workflow.
 - **Outcome and evidence:** Claude Code ran the MCP generator tools and wrote `tests/board-search/find-by-title.spec.ts`; the test passed and no test data remained.
 - **Competency:** Critical evaluation of AI advice against the course goal.
-- **Session:** [03_01](claude-chats/2026-12-20_03_01_01.md)
+- **Session:** [03_01](docs/claude-chats/2026-12-20_03_01_01.md)
 
 ### HR-009: Code review of the generated BS-001 test
 - **AI work:** The generated BS-001 test passed.
@@ -144,14 +144,14 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **Findings (as recorded):** no explicit GET and DELETE status assertions; prefix-based assertion does not prove all unrelated results are excluded; cleanup does not check that pre-existing records are unchanged; duplicated login. Takeaway: a passing AI-generated test is not necessarily correct or complete.
 - **Outcome and evidence:** Recorded as pending. Items 1 and 4 were later partly mitigated by helpers that throw on non-OK GET/DELETE and by the shared `login`; items 2 and 3 remain open.
 - **Note:** The 03_01 document labels this review "human reviewer"; the retrospective supplement there corrects the attribution.
-- **Session:** [03_01](claude-chats/2026-12-20_03_01_01.md)
+- **Session:** [03_01](docs/claude-chats/2026-12-20_03_01_01.md)
 
 ### HR-010: Test titles, tags and requirement metadata separated
 - **AI work:** Titles carried inline tags and AC references.
 - **Attribution:** User-identified. The user requested the separation and its global application; ChatGPT assisted with the native Playwright `tag`/`annotation` syntax and the implementation prompt *(ext.)*. Claude Code implemented it; comparison against `HEAD` verified it.
 - **Outcome and evidence:** 65 tests in 29 files; 0 metadata mismatches; `--grep @seed` still works; commit `485116b`. `futureTests` were listed, not executed.
 - **Competency:** Consistent, reportable test conventions.
-- **Session:** [03_01](claude-chats/2026-12-20_03_01_01.md)
+- **Session:** [03_01](docs/claude-chats/2026-12-20_03_01_01.md)
 
 ## Branch 03_02
 
@@ -161,60 +161,60 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 - **User contribution:** Kept scenario data, UI actions and business assertions in the test (Arrange-Act-Assert); CB-001 still creates its bug through the UI; no extra helper files, classes, POMs or fixtures.
 - **Outcome and evidence:** `helpers/test-helpers.ts` created by Claude Code; `npm test` 2 passed, `tsc` clean; commit `68f079c`.
 - **Competency:** Separating intent from plumbing; limiting abstraction.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-012: Inspect and reuse existing helpers
 - **Attribution:** User-identified. The user asked that existing repository helpers be inspected before new ones are added; ChatGPT assisted by inspecting the repository and proposing the shared helper structure *(ext.)*. Claude Code implemented the reuse rule in `CLAUDE.md` and the Generator agent file.
 - **Evidence:** Rule text in `CLAUDE.md` and `.github/agents/playwright-test-generator.agent.md`.
 - **Competency:** Preventing duplicated utility code in AI-generated tests.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-013: HTTP 201 assertion restored
 - **AI work:** The refactor replaced BS-001's exact 201 check with `response.ok()`.
 - **Attribution:** AI-identified, user-directed: ChatGPT identified the weakened assertion *(ext.)*; the user asked for it to be restored ("Do not weaken existing assertions during refactoring", Verified). Claude Code's first fix forced 201 for all callers (see HR-018).
 - **Competency:** Directing an assertion-integrity fix.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-014: Prefix-based cleanup fallback restored
 - **Attribution:** AI-identified, user-directed: ChatGPT identified that the refactor removed BS-001's run-prefix cleanup *(ext.)*. The guarantee matches the F-17 condition of HR-006. Claude Code added `trackByPrefix`.
 - **Evidence:** After runs the board holds only the six pre-existing bugs.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-015: Cleanup when the lookup throws
 - **Attribution:** AI-identified, user-directed. ChatGPT identified the risk that cleanup may be skipped when `trackByTitle` throws *(ext.)*; the user asked to verify it. Claude Code nested the lookup in `try/finally` and, by fault injection, itself discovered the residual leak: if `GET /api/bugs` fails after the UI save, the bug cannot be registered.
 - **Outcome:** Failing assertion: cleanup ran. Throwing lookup: cleanup attempted, bug leaked (deleted by ID). Limitation recorded as open.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-016: Safety rules after the `node_modules` deletion
 - **Attribution:** AI-identified, user-directed. Claude Code caused and reported the incident (junction in a temporary worktree). ChatGPT proposed the safety rules and verification requirements *(ext.)*; the user directed them (verify `package*.json`, document the incident, two rules in `CLAUDE.md`).
 - **Evidence:** `package.json` and `package-lock.json` unchanged; rules in `CLAUDE.md`.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-017: Seed test stays a starting point, not run alone
 - **AI work:** ChatGPT had recommended running the seed test separately *(ext.)*, and the user's refactoring request included that step (Verified). The user explicitly challenged that recommendation, referring to the instructor's guidance; no instructor quotation is recorded. Claude Code also refactored the seed test to use the shared `login`.
 - **Attribution:** User-identified: the user challenged the standalone run, referring to the instructor's guidance ("following the course approach", Verified; the instructor's wording is not recorded). Restoring the inline login was a subsequent AI recommendation that the user accepted.
 - **Outcome and evidence:** Seed restored (no diff against `HEAD`), excluded from `npm test`, not run.
 - **Competency:** Following the course workflow over AI advice.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-018: Backward-compatible `expectedStatus`
 - **AI work:** The HR-013 fix made `create` require exactly 201 for every caller, including `futureTests`.
 - **Attribution:** AI-identified, user-directed. ChatGPT identified the backward-compatibility issue and proposed an optional `expectedStatus` *(ext.)*; Claude Code implemented it.
 - **Evidence:** `create(request, input, { expectedStatus })` keeps the `response.ok()` default; BS-001 passes 201; `futureTests` were not re-run (by instruction).
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-019: Chat sessions and Git branches are different boundaries
 - **AI work:** The earlier `CLAUDE.md` rule ("one document per session") did not separate chat sessions from branches.
 - **Attribution:** User-identified (the user independently challenged the boundary confusion *(ext.)*). Claude Code wrote the new rules.
 - **Outcome:** `CLAUDE.md` now has "Branch and session boundaries" and the six-section structure.
 - **Competency:** Documentation traceability to repository state.
-- **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Session:** [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-020: Documentation kept proportional
 - **Attribution:** User-identified: the user repeatedly challenged unnecessary documentation complexity and file creation. Verified examples: no separate review files or backup plans (plan consolidation and reviews), no separate review document for BS-001, no new commands for session saving, a single new file in the latest reorganization. The final structure was developed collaboratively.
 - **Outcome:** One extra document (this file), no templates or indexes.
 - **Competency:** Proportionality.
-- **Sessions:** [02_03 (12-14)](claude-chats/2026-12-14_02_03_01.md), [03_01](claude-chats/2026-12-20_03_01_01.md), [03_02](claude-chats/2026-12-21_03_02_01.md)
+- **Sessions:** [02_03 (12-14)](docs/claude-chats/2026-12-14_02_03_01.md), [03_01](docs/claude-chats/2026-12-20_03_01_01.md), [03_02](docs/claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-021: Scrutiny of Python-based file edits
 - **AI work:** During the shared helper refactoring on branch `03_02`, a Python script was used to modify TypeScript files. The repository also records one-off Python edit scripts earlier (the metadata change in the 03_01 document).

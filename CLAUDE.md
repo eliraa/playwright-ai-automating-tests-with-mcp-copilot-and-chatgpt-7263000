@@ -89,12 +89,12 @@ Every session document starts with a short metadata table (local date and time, 
 2. **Chronological Session History.** Numbered events in order: user questions, discussions and prompts; important AI responses and decisions; user feedback and corrections. Keep meaningful technical discussion, not only final results.
 3. **Implementation & Code Examples.** What was implemented and why; files created, modified, moved or removed; important snippets and before-and-after examples; technical reasoning; how the components work together.
 4. **Learning Takeaways.** Technical concepts covered, explained with examples from this project; understanding shown by the user's questions, reasoning and corrections; topics that still need practice. Do not assume the user understands code because AI implemented it.
-5. **Mistakes, Corrections & Pending Findings.** Mistakes by Claude Code or ChatGPT, wrong assumptions and decisions; how each was discovered and corrected; actual impact, verification and prevention; unresolved defects, limitations and technical debt. Say who found it and separate real mistakes from design preferences, application defects and pre-existing test issues. Reference the `HR-nnn` entry in `docs/HUMAN_REVIEW.md` when the user found or challenged the issue.
+5. **Mistakes, Corrections & Pending Findings.** Mistakes by Claude Code or ChatGPT, wrong assumptions and decisions; how each was discovered and corrected; actual impact, verification and prevention; unresolved defects, limitations and technical debt. Say who found it and separate real mistakes from design preferences, application defects and pre-existing test issues. Reference the `HR-nnn` entry in `HUMAN_REVIEW.md` when the user found or challenged the issue.
 6. **Verification & Git Status.** Commands run and results; test and validation outcomes; checks not performed and why; implementation commits and push status; working tree status.
 
 ## Human review record
 
-`docs/HUMAN_REVIEW.md` is the single central record of the user's reviews, challenges, corrections and directions (stable IDs `HR-001`, `HR-002`, ..., chronological by branch). It is the only extra documentation file; do not create other review files, indexes, summaries or templates.
+`HUMAN_REVIEW.md` is the single central record of the user's reviews, challenges, corrections and directions (stable IDs `HR-001`, `HR-002`, ..., chronological by branch). It is the only extra documentation file; do not create other review files, indexes, summaries or templates.
 
 - When saving a session that contains a meaningful human intervention, add or update its entry there and link the session document. Cross-reference instead of repeating the full description. Do not record every minor question as a demonstrated competency.
 - Each entry has: AI work; attribution (category, and who identified, proposed, implemented and verified); user contribution; outcome and evidence; demonstrated competency; link to the session document. Keep entries short; detail stays in the session document.
@@ -105,7 +105,7 @@ Every session document starts with a short metadata table (local date and time, 
 Before creating or switching to another branch:
 
 1. Check whether this chat session has a document for the outgoing branch in `docs/claude-chats/`, and whether any work was done since it was last saved (compare against the recorded commit hash, `git status`, and the conversation).
-2. If the document is missing or outdated, tell the user, then automatically save or update it (rules above) without asking for confirmation. Update `docs/HUMAN_REVIEW.md` if the session contains a meaningful human intervention.
+2. If the document is missing or outdated, tell the user, then automatically save or update it (rules above) without asking for confirmation. Update `HUMAN_REVIEW.md` if the session contains a meaningful human intervention.
 3. Save it on the **outgoing** branch, before switching. Because uncommitted files travel with a switch, ask the user (per the uncommitted-changes rule) whether to commit the session document on the outgoing branch first; do not switch until the user decides, so the document is never lost or left on the destination branch by accident.
 4. Follow all Git safety rules above: no changes or session documentation may be lost during the transition.
 
