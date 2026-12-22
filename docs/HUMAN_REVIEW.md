@@ -57,9 +57,9 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 | HR-007 | 03_01 | Existing CB-001 test reused | User-identified |
 | HR-008 | 03_01 | Generator exercise redirected to Board Search | User-identified |
 | HR-009 | 03_01 | Code review of the generated BS-001 test | AI-identified, user-directed |
-| HR-010 | 03_01 | Titles, tags and annotations separated | Collaborative review |
-| HR-011 | 03_02 | Shared helper for repetitive logic | Collaborative review |
-| HR-012 | 03_02 | Inspect and reuse existing helpers | Collaborative review |
+| HR-010 | 03_01 | Titles, tags and annotations separated | User-identified |
+| HR-011 | 03_02 | Shared helper for repetitive logic | User-identified |
+| HR-012 | 03_02 | Inspect and reuse existing helpers | User-identified |
 | HR-013 | 03_02 | Weakened HTTP 201 assertion restored | AI-identified, user-directed |
 | HR-014 | 03_02 | Prefix-based cleanup fallback restored | AI-identified, user-directed |
 | HR-015 | 03_02 | Cleanup when the lookup throws | AI-identified, user-directed |
@@ -148,7 +148,7 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 
 ### HR-010: Test titles, tags and requirement metadata separated
 - **AI work:** Titles carried inline tags and AC references.
-- **Attribution:** Collaborative review. The user requested the separation and its global application; ChatGPT proposed the native Playwright `tag`/`annotation` syntax and the implementation prompt *(ext.)*. Claude Code implemented it; comparison against `HEAD` verified it.
+- **Attribution:** User-identified. The user requested the separation and its global application; ChatGPT assisted with the native Playwright `tag`/`annotation` syntax and the implementation prompt *(ext.)*. Claude Code implemented it; comparison against `HEAD` verified it.
 - **Outcome and evidence:** 65 tests in 29 files; 0 metadata mismatches; `--grep @seed` still works; commit `485116b`. `futureTests` were listed, not executed.
 - **Competency:** Consistent, reportable test conventions.
 - **Session:** [03_01](claude-chats/2026-12-20_03_01_01.md)
@@ -157,14 +157,14 @@ Session documents: [02_02](claude-chats/2026-12-14_02_02_01.md) · [02_03 (12-14
 
 ### HR-011: Repetitive technical logic moved into shared helpers
 - **AI work:** Login, data setup and cleanup details were repeated inside test scripts.
-- **Attribution:** Collaborative review. The user identified the readability concern and proposed a helper; the specific functions and implementation were developed with AI assistance.
+- **Attribution:** User-identified. The user identified the readability concern and proposed a helper; ChatGPT assisted with the technical solution and prompt formulation *(ext.)*, and the specific functions were implemented by Claude Code.
 - **User contribution:** Kept scenario data, UI actions and business assertions in the test (Arrange-Act-Assert); CB-001 still creates its bug through the UI; no extra helper files, classes, POMs or fixtures.
 - **Outcome and evidence:** `helpers/test-helpers.ts` created by Claude Code; `npm test` 2 passed, `tsc` clean; commit `68f079c`.
 - **Competency:** Separating intent from plumbing; limiting abstraction.
 - **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
 
 ### HR-012: Inspect and reuse existing helpers
-- **Attribution:** Collaborative review. The user asked that existing repository helpers be inspected before new ones are added. ChatGPT inspected the repository and proposed the shared helper structure *(ext.)*. Claude Code implemented the reuse rule in `CLAUDE.md` and the Generator agent file.
+- **Attribution:** User-identified. The user asked that existing repository helpers be inspected before new ones are added; ChatGPT assisted by inspecting the repository and proposing the shared helper structure *(ext.)*. Claude Code implemented the reuse rule in `CLAUDE.md` and the Generator agent file.
 - **Evidence:** Rule text in `CLAUDE.md` and `.github/agents/playwright-test-generator.agent.md`.
 - **Competency:** Preventing duplicated utility code in AI-generated tests.
 - **Session:** [03_02](claude-chats/2026-12-21_03_02_01.md)
