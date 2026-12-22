@@ -63,39 +63,51 @@ Permanent rules for the "Playwright with AI Agents" course. Apply them throughou
 
 # Saving chat sessions
 
-Chat sessions are saved in two cases: (1) when the user says **"Save this chat session"**, and (2) before creating or switching to another Git branch (see "Before any branch change").
+Chat sessions are saved in two cases: (1) when the user says **"Save this chat session"**, and (2) before creating or switching to another Git branch (see "Before any branch change"). There are no other commands or workflows.
 
-## How to save
+## Where and how
 
-1. Write a Markdown file in `docs/claude-chats/` named `YYYY-MM-DD_SS_CC_NN.md`: `YYYY-MM-DD` is the actual local date (run `date`), `SS` the course section, `CC` the clip, and `NN` a two-digit sequential session number for that date and lesson (start at `01`; check existing files). Take section/clip from the current lesson branch name (`SS_CC`); ask the user if it is unclear.
-2. **One document per session.** If this chat session already has a document, update that same file (add the new work, refresh the branch, commit hash and date/time metadata) instead of creating a new one. Never overwrite or alter a document of a different session, and never create duplicates. Do not touch `docs/copilot-chats/`.
-3. Verify against `git status`, `git diff`, `git log` and the actual files before writing. Clearly label **Verified** results versus **Assumptions** and **Proposed** changes. Never invent details.
-4. Never include secrets or sensitive data (tokens, passwords, personal data, local paths containing a username, email addresses).
-5. Each document must include:
-   - Actual local date and time
-   - Course section and clip
-   - Current Git branch and commit hash
-   - Session objectives
-   - Detailed chronological summary of the work
-   - Files created, modified, moved, renamed, or deleted
-   - Technical implementation details and reasoning
-   - Relevant before-and-after code snippets
-   - Commands executed and their purpose
-   - Problems encountered, root causes, and solutions
-   - Test execution and validation results
-   - Important technical concepts and learning points
-   - Remaining issues and next steps
-6. Do not store session history in `CLAUDE.md` or `AGENTS.md`.
-7. Saving a session never commits, pushes, or switches branches by itself. No extra confirmation is needed just to save or update the document.
+1. Write a Markdown file in `docs/claude-chats/` named `YYYY-MM-DD_SS_CC_NN.md`: `YYYY-MM-DD` is the actual local date (run `date`), `SS` the course section, `CC` the clip, and `NN` a two-digit sequential session number for that date and lesson (start at `01`; check existing files). Take section/clip from the current lesson branch name (`SS_CC`); ask the user if it is unclear. Do not touch `docs/copilot-chats/`.
+2. Verify against `git status`, `git diff`, `git log` and the actual files before writing. Never invent details, quotations, reasoning, instructor requirements or lesson titles; write "not recorded" instead. Label **Verified** (checked against git, command output or files), **Assumption** and **Proposed** items.
+3. Never include secrets or sensitive data (tokens, passwords, personal data, local paths containing a username, email addresses).
+4. Saving a session never commits, pushes, or switches branches by itself. No extra confirmation is needed just to save or update the document.
+5. Do not store session history in `CLAUDE.md` or `AGENTS.md`.
+
+## Branch and session boundaries
+
+- One chat conversation can span several Git branches. Keep **one document per branch and chat session**.
+- Keep updating the existing document while the work stays on the same branch and in the same chat session. Create a new document when starting a new branch or a new chat session.
+- Finalize the outgoing branch's document before switching branches. Never alter a document of a different branch or session, except to add a clearly labelled retrospective correction.
+- Keep the chronological order. A file cannot contain its own commit hash: record the implementation commit and update the document in the next save; label any metadata that is known to be stale.
+- Do not carry uncommitted changes (including the session document) into another branch (see "Before any branch change").
+
+## Session document structure
+
+Every session document starts with a short metadata table (local date and time, course section and clip, branch, implementation commit hash, session number) and then has exactly these six sections:
+
+1. **Lesson & Instructor Requirements.** Chapter (section) and exact lesson title; branch, date and session number; what the instructor explains; what the instructor expects us to implement; learning objectives. Keep **instructor requirements** separate from **additional improvements** (anything the user or Claude added). Use only what the user stated; write "not recorded" when unknown.
+2. **Chronological Session History.** Numbered events in order: user questions, discussions and prompts; important AI responses and decisions; user feedback and corrections. Keep meaningful technical discussion, not only final results.
+3. **Implementation & Code Examples.** What was implemented and why; files created, modified, moved or removed; important snippets and before-and-after examples; technical reasoning; how the components work together.
+4. **Learning Takeaways.** Technical concepts covered, explained with examples from this project; understanding shown by the user's questions, reasoning and corrections; topics that still need practice. Do not assume the user understands code because AI implemented it.
+5. **Mistakes, Corrections & Pending Findings.** Mistakes by Claude Code or ChatGPT, wrong assumptions and decisions; how each was discovered and corrected; actual impact, verification and prevention; unresolved defects, limitations and technical debt. Say who found it and separate real mistakes from design preferences, application defects and pre-existing test issues. Reference the `HR-nnn` entry in `docs/HUMAN_REVIEW.md` when the user found or challenged the issue.
+6. **Verification & Git Status.** Commands run and results; test and validation outcomes; checks not performed and why; implementation commits and push status; working tree status.
+
+## Human review record
+
+`docs/HUMAN_REVIEW.md` is the single central record of the user's reviews, challenges, corrections and directions (stable IDs `HR-001`, `HR-002`, ..., chronological by branch). It is the only extra documentation file; do not create other review files, indexes, summaries or templates.
+
+- When saving a session that contains a meaningful human intervention, add or update its entry there and link the session document. Cross-reference instead of repeating the full description. Do not record every minor question as a demonstrated competency.
+- Each entry has: AI work; attribution (category, and who identified, proposed, implemented and verified); user contribution; outcome and evidence; demonstrated competency; link to the session document. Keep entries short; detail stays in the session document.
+- **Attribution must be accurate.** Use exactly one category per entry: **User-identified**, **Collaborative review** or **AI-identified, user-directed**. Never credit an AI-found issue to the user, and do not treat relaying an AI-written prompt as independent identification or design. Use "my observation" or "my reasoning" only for what the user themselves originated. Mark information that comes only from the user's ChatGPT conversations as *external evidence, not independently verified*; do not present it as Claude Code chat history. Use the user's original wording where available; do not invent quotations, reasoning, instructor requirements or lesson titles; list unverified details explicitly. Do not overstate the user's coding contribution or technical understanding.
 
 ## Before any branch change
 
 Before creating or switching to another branch:
 
-1. Check whether this chat session has a document in `docs/claude-chats/`, and whether any work was done since it was last saved (compare against the document's recorded commit hash, `git status`, and the conversation).
-2. If the document is missing or outdated, tell the user, then automatically save or update it (rules above) without asking for confirmation.
+1. Check whether this chat session has a document for the outgoing branch in `docs/claude-chats/`, and whether any work was done since it was last saved (compare against the recorded commit hash, `git status`, and the conversation).
+2. If the document is missing or outdated, tell the user, then automatically save or update it (rules above) without asking for confirmation. Update `docs/HUMAN_REVIEW.md` if the session contains a meaningful human intervention.
 3. Save it on the **outgoing** branch, before switching. Because uncommitted files travel with a switch, ask the user (per the uncommitted-changes rule) whether to commit the session document on the outgoing branch first; do not switch until the user decides, so the document is never lost or left on the destination branch by accident.
-4. Follow all Git safety rules below: no changes or session documentation may be lost during the transition.
+4. Follow all Git safety rules above: no changes or session documentation may be lost during the transition.
 
 
 # Playwright MCP test execution reports
