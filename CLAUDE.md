@@ -100,6 +100,15 @@ Every session document starts with a short metadata table (local date and time, 
 - Each entry has: AI work; attribution (category, and who identified, proposed, implemented and verified); user contribution; outcome and evidence; demonstrated competency; link to the session document. Keep entries short; detail stays in the session document.
 - **Attribution must be accurate.** Use exactly one category per entry: **User-identified**, **Collaborative review** or **AI-identified, user-directed**. Attribution follows who identified or initiated the issue: AI assistance with the solution, prompt wording or implementation does not change it (a user-identified issue stays user-identified, an AI-found issue stays AI-identified). Never credit an AI-found issue to the user, and do not treat relaying an AI-written prompt as independent identification or design. Use "my observation" or "my reasoning" only for what the user themselves originated. Mark information that comes only from the user's ChatGPT conversations as *external evidence, not independently verified*; do not present it as Claude Code chat history. Use the user's original wording where available; do not invent quotations, reasoning, instructor requirements or lesson titles; list unverified details explicitly. Do not overstate the user's coding contribution or technical understanding.
 
+**Consult it before working (continuous human-in-the-loop feedback).** The record is also input for future work, not only a log. These rules are mandatory:
+
+- **Consult first.** Before generating or refactoring tests, modifying the framework (helpers, configuration, agent files, rules) or reviewing AI-generated code, read the relevant entries of `HUMAN_REVIEW.md` (historical findings, corrections and technical decisions). Read only what is relevant; do not copy its contents into `CLAUDE.md`, code comments or other documents.
+- **Apply the lessons.** Use what the relevant entries establish so that a previously identified mistake does not recur.
+- **Classify what you find.** Distinguish a resolved issue (fixed and verified), a pending finding (documented, not fixed), a design decision (a deliberate choice that still applies) and a context-specific exception (valid only in its original situation, not a general rule). Say which one an entry is before relying on it.
+- **Verify against history.** During verification, check whether the new implementation repeats any relevant previously documented mistake, and report the result.
+- **Cite the entries.** Reference the applicable `HR-nnn` IDs when a historical finding influences an implementation or review decision (in the answer, the session document or the review notes).
+- **Raise conflicts.** If a historical decision conflicts with the current requirements or instructions, state the conflict and ask the user; do not apply the old decision blindly, and do not silently override it.
+
 ## Before any branch change
 
 Before creating or switching to another branch:
